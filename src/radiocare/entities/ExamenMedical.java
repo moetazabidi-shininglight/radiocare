@@ -1,5 +1,9 @@
 package radiocare.entities;
 
+import java.util.Collection;
+
+import org.json.JSONObject;
+
 public class ExamenMedical {
     private String id_exam;
     private String CodeActe;
@@ -10,7 +14,7 @@ public class ExamenMedical {
     public ExamenMedical(String id_exam, String CodeActe, String libelle, int dureeEstimeMinutes, double TarifHT) {
         this.id_exam = id_exam;
         this.CodeActe = CodeActe;
-        this.libelle = libelle;
+        this.libelle = libelle; // (IRM Cérébrale, Scanner Thoracique, Écho Abdominale, RX Poumon)
         this.dureeEstimeMinutes = dureeEstimeMinutes;
         this.TarifHT = TarifHT;
     }
@@ -53,6 +57,16 @@ public class ExamenMedical {
 
     public void setTarifHT(double TarifHT) {
         this.TarifHT = TarifHT;
+    }
+
+    public Collection<?> toJson() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
+    }
+
+    public static ExamenMedical fromJson(JSONObject jsonObject) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'fromJson'");
     }
     
 }

@@ -4,6 +4,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -16,33 +17,27 @@ public class PatientDAO {
     private Path fichier;
     private List<Patient> patients = new ArrayList<>();
 
-    public void ajouterPatient(Patient patient) {
+    public void ajouterPatient(Patient patient) throws JSONException{
         patients.add(patient);
         sauvegarder();
     }
     public PatientDAO(String FilePath) throws JSONException {
         this.fichier = Path.of(FilePath);
         charger();
-        System.out.println(fichier);
+        System.out.println("Fichier de donnees: " + fichier.toAbsolutePath());
     }
     public Patient rechercherPatient(String cin) {
-        for (int i=0; i<patients.size(); i++) {
-            if (patients.get(i).getCin().equals(cin)) return patients.get(i);
-        }
-        return patients.get(patients.size()-1);
+        return trouverParId(cin).orElse(null);
     }
-    public void modifierPatient(Patient patient) {
+    public void modifierPatient(Patient patient) throws JSONException {
         for (int i=0; i<patients.size(); i++) {
             if (patients.get(i).getCin().equals(patient.getCin())) patients.set(i, patient); 
         }
         sauvegarder();
     }
 
-    public void supprimerPatient(String cin) throws JSONException{
-        for (int i=0; i<patients.size(); i++) {
-            if (patients.get(i).getCin().equals(cin)) patients.remove(i);
-        }
-        charger();
+    public void supprimerPatient(String cin) throws JSONException {
+        patients.removeIf(p -> p.getCin().equals(cin));
         sauvegarder();
     }
     private void charger() throws JSONException{
@@ -61,7 +56,20 @@ public class PatientDAO {
         }
     }
 
-    private void sauvegarder() {
-        
+    private void sauvegarder() throws JSONException {
+        JSONArray array = new JSONArray();
+        for (Patient p : patients) {
+            array.put(p.toJson());
+        }
+        try {
+            Files.writeString(fichier, array.toString(2));
+        } catch (IOException e) {
+            System.err.println("Write error: " + e.getMessage());
+        }
     }
+    public Optional<Patient> trouverParId(String cin) {
+    return patients.stream()
+            .filter(p -> p.getCin().equals(cin))
+            .findFirst();
+}
 }

@@ -1,0 +1,42 @@
+package radiocare.presentation;
+
+import java.util.Scanner;
+
+import radiocare.entities.ExamenMedical;
+
+public class ExamenMedicalUI {
+    public static ExamenMedical saisirExamenMedical() {
+        System.out.println("========Saisie du nouveau examen medical========");
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("ID:");
+        String id = sc.nextLine(); 
+
+        System.out.println("Code Acte:");
+        String code = sc.nextLine();
+
+        System.out.println("Libelle (1- IRM, 2- SCanner, 3- Rayons X):");
+        String lib = sc.nextLine();
+
+        System.out.println("Duree estimee en minutes:");
+        int duree = sc.nextInt();
+        sc.nextLine();
+
+        System.out.println("Tarif hors taxe:");
+        double tarif = sc.nextDouble();
+        sc.nextLine();
+        
+        sc.close();
+        ExamenMedical e = new ExamenMedical(id, code, lib, duree, tarif);
+        System.out.println("=========================================");
+        return e;
+    }
+    public static void ExamenMedicalProprietes(ExamenMedical m) {
+        System.out.println("==========Proprietes du manipulateur==========");
+        System.out.println("> ID: "+m.getId_exam());
+        System.out.println("> Code acte: "+m.getCodeActe());
+        System.out.println("> Libelle: "+m.getLibelle());
+        System.out.println("> Duree estimee en minutes: "+m.getDureeEstimeMinutes());
+        System.out.println("> Tarif hors taxe: "+m.getTarifHT());
+    }
+}

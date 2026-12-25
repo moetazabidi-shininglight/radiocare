@@ -3,7 +3,7 @@
     "java.project.outputPath": "bin",
     "java.project.referencedLibraries": [
         "lib/**/*.jar",
-        "org.json-20120521.jar"
+        "org.json-20250517.jar"
     ],
     "java.debug.settings.onBuildFailureProceed": true
 }

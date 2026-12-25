@@ -19,7 +19,7 @@ public class Patient {
     private List<String> historiqueExamensIds;
 
     public Patient() {
-        this.historiqueExamensIds = null;
+        this.historiqueExamensIds = new ArrayList<String>();
     }
 
     public Patient(String cin, String nom, String prenom, LocalDate DateNaissance, String Telephone, String Email, String NumAssurance, double SoldeCompte, String[] HistoriqueExamenIDs) {
@@ -32,6 +32,11 @@ public class Patient {
         this.NumAssurance = NumAssurance;
         this.SoldeCompte = SoldeCompte;
         this.historiqueExamensIds = new ArrayList<String>();
+        if (HistoriqueExamenIDs != null) {
+            for (String id : HistoriqueExamenIDs) {
+                this.historiqueExamensIds.add(id);
+            }
+        }
     }
 
     public String getCin() {
@@ -111,7 +116,7 @@ public class Patient {
     }
 
     public void setHistoriqueExamenID(List<String> examen_ids) {
-        this.historiqueExamensIds = null;
+        this.historiqueExamensIds = new ArrayList<String>();
         for (String id : examen_ids) {
             this.historiqueExamensIds.add(id);
         }
@@ -120,34 +125,47 @@ public class Patient {
         return this.historiqueExamensIds;
     }
     
-    public JSONObject toJson() throws JSONException{
-        JSONObject o =new JSONObject();
-        o.put("CIN:", cin);
-        o.put("Nom:", nom);
-        o.put("Prenom:", prenom);
-        o.put("DateNaissance:", DateNaissance);
-        o.put("Telephone:", Telephone);
-        o.put("Email:", Email);
-        o.put("NumAsurance:", NumAssurance);
-        o.put("SoldeCompte:", SoldeCompte);
+    // The keys below are the single source of truth: toJson writes them,
+    // fromJson reads them. Keep both methods in sync.
+    public JSONObject toJson() throws JSONException {
+        JSONObject o = new JSONObject();
+        o.put("cin", cin);
+        o.put("nom", nom);
+        o.put("prenom", prenom);
+        o.put("dateNaissance", DateNaissance == null ? "" : DateNaissance.toString()); // ISO: 2000-05-04
+        o.put("telephone", Telephone);
+        o.put("email", Email);
+        o.put("numAssurance", NumAssurance);
+        o.put("soldeCompte", SoldeCompte);
         JSONArray examens = new JSONArray();
         for (String id : historiqueExamensIds) {
             examens.put(id);
         }
-        o.put("HistoriqueExamensIds:", examens);
+        o.put("historiqueExamensIds", examens);
         return o;
     }
-    public static Patient fromJson(JSONObject o) throws JSONException{
+
+    public static Patient fromJson(JSONObject o) throws JSONException {
         Patient p = new Patient();
-        p.setCin(o.getString("CIN:"));
-        p.setNom(o.getString("Nom:"));
-        p.setPrenom(o.getString("Prenom:"));
-        p.setDateNaissance((LocalDate)o.get("DateNaissance:"));
-        p.setTelephone(o.getString("Telephone:"));
-        p.setEmail(o.getString("Email:"));
-        p.setNumAssurance(o.getString("NumAssurance:"));
-        p.setSoldeCompte(o.getDouble("SoldeCompte:"));
-        p.setHistoriqueExamenID((List<String>)o.get("HistoriqueExamensIds:"));
+        p.setCin(o.getString("cin"));
+        p.setNom(o.getString("nom"));
+        p.setPrenom(o.getString("prenom"));
+        String date = o.optString("dateNaissance", "");
+        p.setDateNaissance(date.isEmpty() ? null : LocalDate.parse(date));
+        p.setTelephone(o.optString("telephone", ""));
+        p.setEmail(o.optString("email", ""));
+        p.setNumAssurance(o.optString("numAssurance", ""));
+        p.setSoldeCompte(o.optDouble("soldeCompte", 0.0));
+        JSONArray examens = o.optJSONArray("historiqueExamensIds");
+        if (examens != null) {
+            for (int i = 0; i < examens.length(); i++) {
+                p.historiqueExamensIds.add(examens.getString(i));
+            }
+        }
         return p;
-}
+    }
+
+    public void AjouterExamenID(String id) {
+        historiqueExamensIds.add(id);
+    }
 }

@@ -1,7 +1,8 @@
 package radiocare.controllers;
+import org.json.JSONException;
+
 import radiocare.entities.Patient;
 import radiocare.presentation.PatientUI;
-import radiocare.repositories.PatientDAO;
 import radiocare.services.PatientService;
 
 public class PatientController {
@@ -13,12 +14,9 @@ public class PatientController {
         this.service = service;
     }
 
-    public static void init(){
+    public void init() throws JSONException {
         Patient p = PatientUI.saisirPatient();
-        PatientDAO dao = new PatientDAO("patients.json");
-        PatientService patientService = new PatientService(dao);
-        patientService.creerPatient(p);
-
+        service.creerPatient(p);   
     }
     public void proprietes(Patient p) {
         PatientUI.PatientProprietes(p);

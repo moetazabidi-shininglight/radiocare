@@ -1,13 +1,11 @@
-[
-  {
-    "cinMatricule": 4,
-    "nom": 4,
-    "prenom": 4,
-    "dateNaissance": 0004-04-04,
-    "telephone": 4,
-    "email": 4,
-    "numAssurance": 4,
-    "soldeCompte": 4.0,
-    "historiqueExamensIds": []
-  }
-]
+[{
+  "soldeCompte": 4,
+  "dateNaissance": "0004-04-04",
+  "numAssurance": "4",
+  "cin": "4",
+  "telephone": "4",
+  "nom": "4",
+  "prenom": "4",
+  "email": "4",
+  "historiqueExamensIds": []
+}]

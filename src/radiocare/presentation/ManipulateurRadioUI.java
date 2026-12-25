@@ -24,7 +24,7 @@ public class ManipulateurRadioUI {
         System.out.println("Horaire du tarif:");
         double horaireTarif = sc.nextDouble();
         sc.nextLine();
-        //declaration de la liste StatusDispo
+        
 
         sc.close();
         ManipulateurRadio m = new ManipulateurRadio(cin, cin, nom, prenom, habs, horaireTarif, null);

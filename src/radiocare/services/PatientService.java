@@ -1,6 +1,8 @@
 package radiocare.services;
 import java.util.NoSuchElementException;
 
+import org.json.JSONException;
+
 import radiocare.entities.*;
 import radiocare.repositories.PatientDAO;
 
@@ -15,25 +17,25 @@ public class PatientService {
         return dao.trouverParId(CIN)
                 .orElseThrow(() -> new NoSuchElementException("Patient introuvable : " + CIN));    
     }
-    public void creerPatient(Patient p) {
+    public void creerPatient(Patient p) throws JSONException {
         if (dao.trouverParId(p.getCin()).isPresent()) {
             throw new IllegalStateException("Un patient existe déjà avec ce CIN.");
         }
-        dao.ajouter(p);
+        dao.ajouterPatient(p);
     }
-    public void retirerPatient(String CIN) {
+    public void retirerPatient(String CIN) throws JSONException {
         consulter(CIN);
-        dao.supprimer(CIN);
+        dao.supprimerPatient(CIN);
     }
-    public void editerPatient(Patient p) {
+    public void editerPatient(Patient p) throws JSONException {
         consulter(p.getCin());
-        dao.modifier(p);
+        dao.modifierPatient(p);
     }
-    public void enregistrerPaiement(Patient p, double montant) {
+    public void enregistrerPaiement(Patient p, double montant) throws JSONException {
         p.crediter(montant);
         editerPatient(p);
     }
-    public void facturerExamen(Patient p, String id, double montant) {
+    public void facturerExamen(Patient p, String id, double montant) throws JSONException {
         p.AjouterExamenID(id);
         p.debiter(montant);
         editerPatient(p);
