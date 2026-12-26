@@ -1,6 +1,8 @@
 package radiocare.entities;
 
 import java.time.LocalDate;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 public class RendezVous {
     private String id_rdv;
@@ -25,6 +27,9 @@ public class RendezVous {
         this.id_salle = id_salle;
         this.id_examen = id_examen;
         this.statut = statut;
+    }
+
+    public RendezVous() {
     }
 
     public String getId_rdv() {
@@ -105,6 +110,34 @@ public class RendezVous {
 
     public void setStatut(String statut) {
         this.statut = statut;
+    }
+
+    public JSONObject toJson() throws JSONException {
+        JSONObject o = new JSONObject();
+        o.put("id_rdv", id_rdv);
+        o.put("date", Date == null ? "" : Date.toString());
+        o.put("heure_deb", heureDebut);
+        o.put("id_patient", id_patient);
+        o.put("id_medecin", id_medecin);
+        o.put("id_manip", id_manip);
+        o.put("id_salle", id_salle);
+        o.put("id_exam", id_examen);
+        o.put("statut", statut);
+        return o;
+    }
+
+    public static RendezVous fromJson(JSONObject o) throws JSONException {
+        RendezVous r = new RendezVous();
+        r.setId_rdv(o.getString("id_rdv"));
+        String date = o.optString("date", "");
+        r.setDate(date.isEmpty() ? null : LocalDate.parse(date));
+        r.setHeureDebut(o.optInt("heure_deb"));
+        r.setId_patient(o.optString("id_patient", ""));
+        r.setId_medecin(o.optString("id_medecin", ""));
+        r.setId_salle(o.optString("id_salle", ""));
+        r.setId_examen(o.getString("id_exam"));
+        r.setStatut(o.getString("statut"));
+        return r;
     }
     
 }
