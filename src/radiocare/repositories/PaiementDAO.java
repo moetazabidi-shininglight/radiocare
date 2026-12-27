@@ -35,6 +35,10 @@ public class PaiementDAO {
         sauvegarder();
     }
 
+    public List<Paiement> tous() {
+        return new ArrayList<>(Paiements);
+    }
+
     public void supprimerPaiement(String Id_rdv) throws JSONException {
         Paiements.removeIf(p -> p.getId().equals(Id_rdv));
         sauvegarder();

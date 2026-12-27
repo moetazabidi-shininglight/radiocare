@@ -39,6 +39,11 @@ public class RendezVousDAO {
         RendezVouss.removeIf(p -> p.getId_rdv().equals(Id_rdv));
         sauvegarder();
     }
+
+    public List<RendezVous> tous() {
+        return new ArrayList<>(RendezVouss);
+    }
+
     private void charger() throws JSONException{
         RendezVouss.clear();
         try {
@@ -70,5 +75,5 @@ public class RendezVousDAO {
     return RendezVouss.stream()
             .filter(p -> p.getId_rdv().equals(Id_rdv))
             .findFirst();
-}
+    }
 }

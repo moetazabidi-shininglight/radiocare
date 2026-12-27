@@ -14,12 +14,17 @@ import radiocare.entities.FactureMedicale;
 
 public class FactureMedicaleDAO {
     private Path fichier;
-    private List<FactureMedicale> FactureMedicales = new ArrayList<>();
+    private static List<FactureMedicale> FactureMedicales = new ArrayList<>();
 
     public void ajouterFactureMedicale(FactureMedicale FactureMedicale) throws JSONException{
         FactureMedicales.add(FactureMedicale);
         sauvegarder();
     }
+
+    public List<FactureMedicale> tous() {
+        return new ArrayList<>(FactureMedicales);
+    }
+
     public FactureMedicaleDAO(String FilePath) throws JSONException {
         this.fichier = Path.of(FilePath);
         charger();
@@ -66,9 +71,14 @@ public class FactureMedicaleDAO {
             System.err.println("Write error: " + e.getMessage());
         }
     }
-    public Optional<FactureMedicale> trouverParId(String Num) {
-    return FactureMedicales.stream()
-            .filter(p -> p.getNum().equals(Num))
-            .findFirst();
+    public static Optional<FactureMedicale> trouverParId(String Num) {
+    try {
+        return FactureMedicales.stream()
+                .filter(p -> p.getNum().equals(Num))
+                .findFirst();
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+    return null;
 }
 }

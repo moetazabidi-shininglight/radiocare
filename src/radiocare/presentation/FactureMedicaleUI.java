@@ -32,10 +32,12 @@ public class FactureMedicaleUI {
         sc.nextLine();
 
         System.out.println("PartAssurance:");
-        String pa = sc.nextLine();
+        Double pa = sc.nextDouble();
+        sc.nextLine();
 
         System.out.println("PartPatient:");
-        String pp = sc.nextLine();
+        Double pp = sc.nextDouble();
+        sc.nextLine();
 
         System.out.println("Statut paiement: (1-Réglée, 2-En Attente, 3-Retard) ");
         String statut = sc.nextLine();
@@ -48,8 +50,16 @@ public class FactureMedicaleUI {
     }
 
     public static void FactureMedicaleProprietes(FactureMedicale m) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'FactureMedicaleProprietes'");
+        System.out.println("==========Proprietes d'examen medical==========");
+        System.out.println("> Numero: "+m.getNum());
+        System.out.println("> ID patient: "+m.getId_patient());
+        System.out.println("> ID RDV: "+m.getId_rdv());
+        System.out.println("> Montant HT: "+m.getMontantHT());
+        System.out.println("> Montant TTC: "+m.getMontantTTC());
+        System.out.println("> Part Assurance: "+m.getPartAssurance());
+        System.out.println("> Part Patient: "+m.getPartPatient());
+        System.out.println("> TVA: "+m.getTauxTVA());
+        System.out.println("> Statut Paiement: "+m.getStatutPaiement());
     }
 
     public static String retirerFactureMedicale() {

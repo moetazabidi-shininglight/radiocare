@@ -73,8 +73,50 @@ public class PatientUI {
         
         return cin;
     }
+
+    public static String paiementPatient(double montant) {
+        System.out.println("============Enregistrer un paiement===========");
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("CIN:");
+        String cin = sc.nextLine();
+
+        System.out.println("Montant à payé:");
+        montant = sc.nextDouble();
+        sc.nextLine();
+        sc.close();
+        
+        return cin;
+    }
+
+    public static String examenPatient(String id) {
+        System.out.println("============Facturer un examen===========");
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("CIN:");
+        String cin = sc.nextLine();
+
+        System.out.println("ID d'examen:");
+        id = sc.nextLine();
+        
+        sc.close();
+        
+        return cin;
+    }
+
     public static String editerPatient() {
         System.out.println("============Editer un patient============");
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("CIN:");
+        String cin = sc.nextLine();
+        sc.close();
+        
+        return cin;
+    }
+
+    public static String afficherPatient() {
+        System.out.println("============Afficher un patient============");
         Scanner sc = new Scanner(System.in);
 
         System.out.println("CIN:");

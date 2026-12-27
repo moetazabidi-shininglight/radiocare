@@ -10,7 +10,9 @@ public class ExamenMedicalUI {
         Scanner sc = new Scanner(System.in);
 
         System.out.println("ID:");
-        String id = sc.nextLine(); 
+        String id = sc.nextLine();
+
+        
 
         System.out.println("Code Acte:");
         String code = sc.nextLine();
@@ -32,7 +34,7 @@ public class ExamenMedicalUI {
         return e;
     }
     public static void ExamenMedicalProprietes(ExamenMedical m) {
-        System.out.println("==========Proprietes du manipulateur==========");
+        System.out.println("==========Proprietes d'examen medical==========");
         System.out.println("> ID: "+m.getId_exam());
         System.out.println("> Code acte: "+m.getCodeActe());
         System.out.println("> Libelle: "+m.getLibelle());
@@ -53,6 +55,17 @@ public class ExamenMedicalUI {
 
     public static String editerExamenMedical() {
         System.out.println("============Editer un examen medical============");
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("ID:");
+        String id = sc.nextLine();
+        sc.close();
+        
+        return id;
+    }
+
+    public static String afficherExamenMedical() {
+        System.out.println("============Afficher un examen medical============");
         Scanner sc = new Scanner(System.in);
 
         System.out.println("ID:");

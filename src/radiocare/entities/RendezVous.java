@@ -112,6 +112,14 @@ public class RendezVous {
         this.statut = statut;
     }
 
+    public boolean chevauche(RendezVous r) {
+        if (!this.Date.equals(r.getDate())) return false;
+        int debut1 = this.heureDebut;       
+        int fin1 = this.heureDebut + this.DureeMin;
+        int debut2 = r.getHeureDebut(),  fin2 = r.getHeureDebut() + r.getDureeMin();
+        return debut1 < fin2 && debut2 < fin1;
+    }    
+
     public JSONObject toJson() throws JSONException {
         JSONObject o = new JSONObject();
         o.put("id_rdv", id_rdv);

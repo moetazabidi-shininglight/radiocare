@@ -1,6 +1,7 @@
 package radiocare.entities;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Objects;
 
 import org.json.JSONException;
@@ -73,6 +74,13 @@ public class CompteRenduMedical {
     public void setCode_res(String code_res) {
         this.code_res = code_res;
     }
+
+    public static final List<String> RESULTATS = List.of("Normal", "Anomalie", "Urgent");
+
+    public void definirResultat(String code) {
+        if (!RESULTATS.contains(code)) throw new IllegalArgumentException("Code invalide: " + code);
+        this.code_res = code;
+    }  
 
     public JSONObject toJson() throws JSONException {
         JSONObject o = new JSONObject();

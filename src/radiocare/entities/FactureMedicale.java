@@ -1,4 +1,5 @@
 package radiocare.entities;
+import java.time.LocalDate;
 import java.util.Objects;
 
 import org.json.JSONException;
@@ -11,14 +12,14 @@ public class FactureMedicale {
     private double montantHT;
     private double tauxTVA;
     private double montantTTC;
-    private String PartAssurance;
-    private String PartPatient;
+    private double PartAssurance;
+    private double PartPatient;
     private String StatutPaiement;
 
     public FactureMedicale() {
     }
 
-    public FactureMedicale(String num, String id_patient, String id_rdv, double montantHT, double tauxTVA, double montantTTC, String PartAssurance, String PartPatient, String StatutPaiement) {
+    public FactureMedicale(String num, String id_patient, String id_rdv, double montantHT, double tauxTVA, double montantTTC, double PartAssurance, double PartPatient, String StatutPaiement) {
         this.num = num;
         this.id_patient = id_patient;
         this.id_rdv = id_rdv;
@@ -78,19 +79,19 @@ public class FactureMedicale {
         this.montantTTC = montantTTC;
     }
 
-    public String getPartAssurance() {
+    public double getPartAssurance() {
         return this.PartAssurance;
     }
 
-    public void setPartAssurance(String PartAssurance) {
+    public void setPartAssurance(double PartAssurance) {
         this.PartAssurance = PartAssurance;
     }
 
-    public String getPartPatient() {
+    public double getPartPatient() {
         return this.PartPatient;
     }
 
-    public void setPartPatient(String PartPatient) {
+    public void setPartPatient(double PartPatient) {
         this.PartPatient = PartPatient;
     }
 
@@ -100,6 +101,28 @@ public class FactureMedicale {
 
     public void setStatutPaiement(String StatutPaiement) {
         this.StatutPaiement = StatutPaiement;
+    }
+
+    private static final double TVA = 0.19;
+
+    public void calculer(double montantHT, double tauxPriseEnChargeAssurance) {
+        this.montantHT=montantHT;
+        this.montantTTC=montantHT*(1+TVA);
+        this.PartAssurance=montantTTC*tauxPriseEnChargeAssurance;
+        this.PartPatient=montantTTC-PartAssurance;
+        this.StatutPaiement="En Attente";
+    }
+
+    public void mettreAJourStatut(double totalRecu, LocalDate aujourdhui, LocalDate echeance) {
+        if (totalRecu >= PartPatient)  {     
+            StatutPaiement = "Réglée";   
+        }
+        else if (aujourdhui.isAfter(echeance)) {
+                StatutPaiement = "Retard"; 
+            }
+        else  {                               
+            StatutPaiement = "En Attente"; 
+        }
     }
 
     public JSONObject toJson() throws JSONException {
@@ -123,8 +146,8 @@ public class FactureMedicale {
         f.setId_rdv(o.optString("id_rdv", ""));
         f.setMontantHT(o.optDouble("montantHT"));
         f.setMontantTTC(o.optDouble("montantTTC"));
-        f.setPartAssurance(o.optString("PartAssurance", ""));
-        f.setPartPatient(o.optString("PartPatient", ""));
+        f.setPartAssurance(o.optDouble("PartAssurance"));
+        f.setPartPatient(o.optDouble("PartPatient"));
         f.setStatutPaiement(o.optString("StatutPaiement", ""));
         return f;
     }

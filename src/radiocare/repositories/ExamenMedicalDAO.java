@@ -18,6 +18,7 @@ public class ExamenMedicalDAO {
 
     public void ajouterExamenMedical(ExamenMedical examen) throws JSONException{
         ExamenMedicals.add(examen);
+        examen.changerTarif(0);
         sauvegarder();
     }
     public ExamenMedicalDAO(String FilePath) throws JSONException {
@@ -66,9 +67,10 @@ public class ExamenMedicalDAO {
             System.err.println("Write error: " + e.getMessage());
         }
     }
+
     public Optional<ExamenMedical> trouverParId(String id) {
     return ExamenMedicals.stream()
             .filter(p -> p.getId_exam().equals(id))
             .findFirst();
-}
+    }
 }

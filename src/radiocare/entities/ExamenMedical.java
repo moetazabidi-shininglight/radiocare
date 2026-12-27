@@ -22,7 +22,6 @@ public class ExamenMedical {
     }
 
     public ExamenMedical() {
-        //TODO Auto-generated constructor stub
     }
 
     public String getId_exam() {
@@ -73,6 +72,16 @@ public class ExamenMedical {
         o.put("duree", dureeEstimeMinutes);
         o.put("tarifHT", TarifHT);
         return o;
+    }
+
+    public void changerTarif(double nouveauTarifHT) {
+        if (nouveauTarifHT < 0) throw new IllegalArgumentException("Tarif invalide");
+        this.TarifHT = nouveauTarifHT;
+    }
+
+    public void changerDuree(int minutes) {
+        if (minutes <= 0) throw new IllegalArgumentException("Duree invalide");
+        this.dureeEstimeMinutes = minutes;
     }
 
     public static ExamenMedical fromJson(JSONObject o) throws JSONException {

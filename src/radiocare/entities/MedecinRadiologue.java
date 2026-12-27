@@ -1,6 +1,11 @@
 package radiocare.entities;
 
+import java.time.LocalDate;
 import java.util.List;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 public class MedecinRadiologue {
     private String id_medecin;
@@ -20,6 +25,11 @@ public class MedecinRadiologue {
         this.TrafiPourcentageActe = TrafiPourcentageActe;
         this.DispoPlanning = DispoPlanning;
     }
+
+    public MedecinRadiologue() {
+        this.DispoPlanning = null;
+    }
+
 
     public String getId_medecin() {
         return this.id_medecin;
@@ -73,34 +83,37 @@ public class MedecinRadiologue {
         return this.DispoPlanning;
     }
 
-
-    public MedecinRadiologue id_medecin(String id_medecin) {
-        setId_medecin(id_medecin);
-        return this;
+    public JSONObject toJson() throws JSONException {
+        JSONObject o = new JSONObject();
+        o.put("id_medecin", id_medecin);
+        o.put("cin", cin);
+        o.put("nom", nom);
+        o.put("prenom", prenom);
+        o.put("spec", spec);
+        o.put("trafipourcentageacte",TrafiPourcentageActe);
+        JSONArray d = new JSONArray();
+        for (String id : DispoPlanning) {
+            d.put(id);
+        }
+        o.put("dispoplanning", DispoPlanning);
+        return o;
     }
 
-    public MedecinRadiologue cin(String cin) {
-        setCin(cin);
-        return this;
+    public static MedecinRadiologue fromJson(JSONObject o) throws JSONException {
+        MedecinRadiologue m = new MedecinRadiologue();
+        m.setId_medecin(o.getString("id_medecin"));
+        m.setCin(o.optString("cin"));
+        m.setNom(o.optString("nom"));
+        m.setPrenom(o.optString("prenom"));
+        m.setSpec(o.optString("spec"));
+        m.setTrafiPourcentageActe(o.optDouble("trafiporcentageacte"));
+        JSONArray d = o.optJSONArray("dispoplanning");
+        if (d != null) {
+            for (int i = 0; i < d.length(); i++) {
+                m.DispoPlanning.add(d.getString(i));
+            }
+        }
+        return m;
     }
 
-    public MedecinRadiologue nom(String nom) {
-        setNom(nom);
-        return this;
-    }
-
-    public MedecinRadiologue prenom(String prenom) {
-        setPrenom(prenom);
-        return this;
-    }
-
-    public MedecinRadiologue spec(String spec) {
-        setSpec(spec);
-        return this;
-    }
-
-    public MedecinRadiologue TrafiPourcentageActe(double TrafiPourcentageActe) {
-        setTrafiPourcentageActe(TrafiPourcentageActe);
-        return this;
-    }
 }

@@ -4,7 +4,6 @@ import org.json.JSONException;
 
 import radiocare.entities.ExamenMedical;
 import radiocare.presentation.ExamenMedicalUI;
-import radiocare.repositories.ExamenMedicalDAO;
 import radiocare.services.ExamenMedicalServices;
 
 public class ExamenMedicalController {
@@ -16,26 +15,26 @@ public class ExamenMedicalController {
         this.services = services;
     }
 
-    public static void init() {
+    public void init() throws JSONException{
         ExamenMedical m = ExamenMedicalUI.saisirExamenMedical();
-        ExamenMedicalDAO dao = new ExamenMedicalDAO("examenmedical.json");
-        ExamenMedicalServices services = new ExamenMedicalServices(dao);
+        services.creerExamenMedical(m);
     }
 
-    public void proprietes(ExamenMedical m) {
-        ExamenMedicalUI.ExamenMedicalProprietes(m);
+    public void proprietes() {
+        String id = ExamenMedicalUI.afficherExamenMedical();
+        ExamenMedical p = services.consulter(id);
+        ExamenMedicalUI.ExamenMedicalProprietes(p);
     }
-    
+
     public void retirer() throws JSONException {
         String id = ExamenMedicalUI.retirerExamenMedical();
         services.retirerExamenMedical(id);
-        System.out.println("Examen Medical retiré!");   
+        System.out.println("Examen Medical id: "+id+" annulé!");   
     }
 
     public void editer() throws JSONException {
-        String id = ExamenMedicalUI.retirerExamenMedical();
-        ExamenMedical f = services.consulter(id);
+        ExamenMedical f = ExamenMedicalUI.saisirExamenMedical();
         services.editerExamenMedical(f);   
-        System.out.println("Examen Medical édité!");
+        System.out.println("Examen Medical "+f.getId_exam()+" édité!");
     }
 }

@@ -35,6 +35,10 @@ public class CompteRenduMedicalDAO {
         sauvegarder();
     }
 
+    public List<CompteRenduMedical> tous() {
+        return new ArrayList<>(CompteRenduMedicals);
+    }
+
     public void supprimerCompteRenduMedical(String Id_crm) throws JSONException {
         CompteRenduMedicals.removeIf(p -> p.getId_crm().equals(Id_crm));
         sauvegarder();

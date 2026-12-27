@@ -16,21 +16,40 @@ public class PatientController {
 
     public void init() throws JSONException {
         Patient p = PatientUI.saisirPatient();
-        service.creerPatient(p);   
+        service.creerPatient(p);
     }
     public void retirer() throws JSONException {
         String cin = PatientUI.retirerPatient();
+        Patient p = service.consulter(cin);
         service.retirerPatient(cin);
-        System.out.println("Patient retiré!");   
+        System.out.println("Patient CIN: "+p.getCin()+" retiré!");   
     }
 
     public void editer() throws JSONException {
-        String cin = PatientUI.retirerPatient();
-        Patient p = service.consulter(cin);
+        Patient p = PatientUI.saisirPatient();
         service.editerPatient(p);   
-        System.out.println("Patient édité!");
+        System.out.println("Patient CIN: "+p.getCin()+" édité!");
     }
-    public void proprietes(Patient p) {
+
+    public void paiement(double montant) throws JSONException {
+        String cin = PatientUI.paiementPatient(montant);
+        Patient p = service.consulter(cin);
+
+        service.enregistrerPaiement(p, montant);   
+        System.out.println("Patient CIN: "+p.getCin()+" a payé "+montant+"£.");
+    }
+
+    public void examen(String id) throws JSONException {
+        String cin = PatientUI.examenPatient(id);
+        Patient p = service.consulter(cin);
+
+        service.facturerExamen(p, id); 
+        System.out.println("Examen id: "+id+" est facturé à Patient CIN: "+p.getCin()+".");
+    }
+
+    public void proprietes() {
+        String cin = PatientUI.afficherPatient();
+        Patient p = service.consulter(cin);
         PatientUI.PatientProprietes(p);
     }
     

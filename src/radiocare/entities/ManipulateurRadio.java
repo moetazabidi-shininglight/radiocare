@@ -1,6 +1,11 @@
 package radiocare.entities;
 
+import java.time.LocalDate;
 import java.util.List;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 public class ManipulateurRadio {
     private String id_manip;
@@ -20,6 +25,11 @@ public class ManipulateurRadio {
         this.TarifHoraire = TarifHoraire;
         this.StatusDispo = StatusDispo;
     }
+
+    public ManipulateurRadio() {
+        this.StatusDispo = null;
+    }
+
 
     public String getId_manip() {
         return this.id_manip;
@@ -72,5 +82,37 @@ public class ManipulateurRadio {
     public List<String> getStatusDispo() {
         return this.StatusDispo;
     }
-    
+
+    public JSONObject toJson() throws JSONException {
+        JSONObject o = new JSONObject();
+        o.put("id_manip", id_manip);
+        o.put("cin", cin);
+        o.put("nom", nom);
+        o.put("prenom", prenom);
+        o.put("hebiliations", hebiliations);
+        o.put("tarifhoraire", TarifHoraire);
+        JSONArray d = new JSONArray();
+        for (String id : StatusDispo) {
+            d.put(id);
+        }
+        o.put("statusdispo", StatusDispo);
+        return o;
+    }
+
+    public static ManipulateurRadio fromJson(JSONObject o) throws JSONException {
+        ManipulateurRadio p = new ManipulateurRadio();
+        p.setId_manip(o.getString("id_manip"));
+        p.setCin(o.optString("cin"));
+        p.setNom(o.optString("nom"));
+        p.setPrenom(o.optString("prenom"));
+        p.setHebiliations(o.optString("hebiliation"));
+        p.setTarifHoraire(o.getDouble("tarifhoraire"));
+        JSONArray d = o.optJSONArray("statusdispo");
+        if (d != null) {
+            for (int i = 0; i < d.length(); i++) {
+                p.StatusDispo.add(d.getString(i));
+            }
+        }
+        return p;
+    }
 }

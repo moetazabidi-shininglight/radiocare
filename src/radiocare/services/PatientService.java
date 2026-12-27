@@ -4,13 +4,16 @@ import java.util.NoSuchElementException;
 import org.json.JSONException;
 
 import radiocare.entities.*;
+import radiocare.repositories.ExamenMedicalDAO;
 import radiocare.repositories.PatientDAO;
 
 public class PatientService {
     private final PatientDAO dao;
+    private final ExamenMedicalDAO examDAO;
 
-    public PatientService(PatientDAO dao) {
+    public PatientService(PatientDAO dao, ExamenMedicalDAO examDAO) {
         System.out.println("DAO reçu: "+dao);
+        this.examDAO=examDAO;
         this.dao = dao;
     }
     public Patient consulter(String CIN) {
@@ -35,9 +38,12 @@ public class PatientService {
         p.crediter(montant);
         editerPatient(p);
     }
-    public void facturerExamen(Patient p, String id, double montant) throws JSONException {
+    public void facturerExamen(Patient p, String id) throws JSONException {
+        ExamenMedical examen = examDAO.trouverParId(id)
+            .orElseThrow(() -> new NoSuchElementException("Examen introuvable : " + id));
+
         p.AjouterExamenID(id);
-        p.debiter(montant);
+        p.debiter(examen.getTarifHT());
         editerPatient(p);
     }
 }

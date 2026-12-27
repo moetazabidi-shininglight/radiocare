@@ -14,9 +14,11 @@ public class ExamenMedicalServices {
         System.out.println("DAO reçu: "+dao);
         this.dao = dao;
     }
+    
     public double Tarification(ExamenMedical e, int duree) {
         return e.getTarifHT()*(0.2*e.getDureeEstimeMinutes());
     }
+
     //CRUD
     public ExamenMedical consulter(String id) {
         return dao.trouverParId(id)
@@ -26,6 +28,7 @@ public class ExamenMedicalServices {
         if (dao.trouverParId(p.getId_exam()).isPresent()) {
             throw new IllegalStateException("Un Examen medical existe déjà avec ce ID.");
         }
+        p.changerTarif(Tarification(p, p.getDureeEstimeMinutes()));
         dao.ajouterExamenMedical(p);
     }
     public void retirerExamenMedical(String id) throws JSONException {

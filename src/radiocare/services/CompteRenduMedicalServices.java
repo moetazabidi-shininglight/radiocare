@@ -1,5 +1,6 @@
 package radiocare.services;
 
+import java.util.List;
 import java.util.NoSuchElementException;
 
 import org.json.JSONException;
@@ -14,6 +15,13 @@ public class CompteRenduMedicalServices {
         System.out.println("DAO reçu: "+dao);
         this.dao = dao;
     }
+
+    public List<CompteRenduMedical> urgents() {
+        return dao.tous().stream()
+                .filter(c -> c.getCode_res().equals("Urgent"))
+                .toList();
+    }
+
     //CRUD
     public CompteRenduMedical consulter(String id) {
         return dao.trouverParId(id)

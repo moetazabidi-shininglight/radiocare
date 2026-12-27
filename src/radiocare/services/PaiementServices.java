@@ -4,7 +4,9 @@ import java.util.NoSuchElementException;
 
 import org.json.JSONException;
 
+import radiocare.entities.FactureMedicale;
 import radiocare.entities.Paiement;
+import radiocare.repositories.FactureMedicaleDAO;
 import radiocare.repositories.PaiementDAO;
 
 public class PaiementServices {
@@ -15,6 +17,29 @@ public class PaiementServices {
         this.dao = dao;
     }
     
+    public void enregistrer(Paiement p) throws NoSuchElementException {
+        FactureMedicale f;
+        try {
+            f = FactureMedicaleDAO.trouverParId(p.getNumFacture())
+                    .orElseThrow(() -> new NoSuchElementException("Facture introuvable"));
+        } catch (NoSuchElementException e) {
+            e.printStackTrace();
+        }
+        if (p.getMontantReçu() <= 0) throw new IllegalArgumentException("Montant invalide");
+
+        dao.ajouterPaiement(p);
+    }
+
+    public double totalRecu(String numFacture) {
+        double total = 0;
+        for (Paiement p : dao.tous()) {
+            if (p.getNumFacture().equals(numFacture)) total += p.getMontantReçu();
+        }
+        return total;
+    }
+
+
+
     //CRUD
     public Paiement consulter(String id) {
         return dao.trouverParId(id)

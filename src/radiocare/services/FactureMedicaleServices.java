@@ -4,7 +4,9 @@ import java.util.NoSuchElementException;
 
 import org.json.JSONException;
 
+import radiocare.entities.ExamenMedical;
 import radiocare.entities.FactureMedicale;
+import radiocare.entities.RendezVous;
 import radiocare.repositories.FactureMedicaleDAO;
 
 public class FactureMedicaleServices {
@@ -14,13 +16,33 @@ public class FactureMedicaleServices {
         System.out.println("DAO reçu: "+dao);
         this.dao = dao;
     }
+    
+    public FactureMedicale genererPourRdv(RendezVous rdv, ExamenMedical examen, double tauxAssurance) {
+        FactureMedicale f = new FactureMedicale();
+        f.setId_patient(rdv.getId_patient());
+        f.setId_rdv(rdv.getId_rdv());
+        f.calculer(examen.getTarifHT(), tauxAssurance);
+        dao.ajouterFactureMedicale(f);
+        return f;
+    }
+
+    public double soldeDuPatient(String idPatient) {
+        double du = 0;
+        for (FactureMedicale f : dao.tous()) {
+            if (f.getId_patient().equals(idPatient)) {
+                du += f.getPartPatient();
+            }
+        }
+        return du;
+    }
+
     //CRUD
     public FactureMedicale consulter(String id) {
-        return dao.trouverParId(id)
+        return FactureMedicaleDAO.trouverParId(id)
                 .orElseThrow(() -> new NoSuchElementException("Facture medicale introuvable : " + id));    
     }
     public void creerFactureMedicale(FactureMedicale c) throws JSONException {
-        if (dao.trouverParId(c.getNum()).isPresent()) {
+        if (FactureMedicaleDAO.trouverParId(c.getNum()).isPresent()) {
             throw new IllegalStateException("Un Facture medicale existe déjà avec ce ID.");
         }
         dao.ajouterFactureMedicale(c);
