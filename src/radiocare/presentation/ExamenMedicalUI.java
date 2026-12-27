@@ -15,7 +15,7 @@ public class ExamenMedicalUI {
         System.out.println("Code Acte:");
         String code = sc.nextLine();
 
-        System.out.println("Libelle (1- IRM, 2- SCanner, 3- Rayons X):");
+        System.out.println("Libelle (1-IRM Cérébrale, 2-Scanner, 3-Thoracique, 4-Écho Abdominale, 5-RX Poumon");
         String lib = sc.nextLine();
 
         System.out.println("Duree estimee en minutes:");
@@ -38,5 +38,27 @@ public class ExamenMedicalUI {
         System.out.println("> Libelle: "+m.getLibelle());
         System.out.println("> Duree estimee en minutes: "+m.getDureeEstimeMinutes());
         System.out.println("> Tarif hors taxe: "+m.getTarifHT());
+    }
+
+    public static String retirerExamenMedical() {
+        System.out.println("============Retirer un examen medical===========");
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("ID:");
+        String id = sc.nextLine();
+        sc.close();
+        
+        return id;
+    }
+
+    public static String editerExamenMedical() {
+        System.out.println("============Editer un examen medical============");
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("ID:");
+        String id = sc.nextLine();
+        sc.close();
+        
+        return id;
     }
 }

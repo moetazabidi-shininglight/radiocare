@@ -125,14 +125,12 @@ public class Patient {
         return this.historiqueExamensIds;
     }
     
-    // The keys below are the single source of truth: toJson writes them,
-    // fromJson reads them. Keep both methods in sync.
     public JSONObject toJson() throws JSONException {
         JSONObject o = new JSONObject();
         o.put("cin", cin);
         o.put("nom", nom);
         o.put("prenom", prenom);
-        o.put("dateNaissance", DateNaissance == null ? "" : DateNaissance.toString()); // ISO: 2000-05-04
+        o.put("dateNaissance", DateNaissance == null ? "" : DateNaissance.toString());
         o.put("telephone", Telephone);
         o.put("email", Email);
         o.put("numAssurance", NumAssurance);

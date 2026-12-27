@@ -1,7 +1,9 @@
 package radiocare.entities;
 
+import java.time.LocalDate;
 import java.util.Collection;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 public class ExamenMedical {
@@ -17,6 +19,10 @@ public class ExamenMedical {
         this.libelle = libelle; // (IRM Cérébrale, Scanner Thoracique, Écho Abdominale, RX Poumon)
         this.dureeEstimeMinutes = dureeEstimeMinutes;
         this.TarifHT = TarifHT;
+    }
+
+    public ExamenMedical() {
+        //TODO Auto-generated constructor stub
     }
 
     public String getId_exam() {
@@ -59,14 +65,24 @@ public class ExamenMedical {
         this.TarifHT = TarifHT;
     }
 
-    public Collection<?> toJson() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'toJson'");
+    public JSONObject toJson() throws JSONException {
+        JSONObject o = new JSONObject();
+        o.put("id_exam", id_exam);
+        o.put("code_acte", CodeActe);
+        o.put("libelle", libelle);
+        o.put("duree", dureeEstimeMinutes);
+        o.put("tarifHT", TarifHT);
+        return o;
     }
 
-    public static ExamenMedical fromJson(JSONObject jsonObject) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'fromJson'");
+    public static ExamenMedical fromJson(JSONObject o) throws JSONException {
+        ExamenMedical e = new ExamenMedical();
+        e.setId_exam(o.getString("id_exam"));
+        e.setCodeActe(o.optString("code_acte"));
+        e.setLibelle(o.optString("libelle", ""));
+        e.setDureeEstimeMinutes(o.optInt("duree"));
+        e.setTarifHT(o.optDouble("tarifHT"));
+        return e;
     }
     
 }

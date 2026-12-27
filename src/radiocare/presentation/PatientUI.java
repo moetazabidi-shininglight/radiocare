@@ -63,5 +63,24 @@ public class PatientUI {
         System.out.println("> N° Assurance: "+p.getNumAssurance());
         System.out.println("> Solde: "+p.getSoldeCompte()+" £");
     }
-    
+    public static String retirerPatient() {
+        System.out.println("============Retirer un patient===========");
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("CIN:");
+        String cin = sc.nextLine();
+        sc.close();
+        
+        return cin;
+    }
+    public static String editerPatient() {
+        System.out.println("============Editer un patient============");
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("CIN:");
+        String cin = sc.nextLine();
+        sc.close();
+        
+        return cin;
+    }
 }

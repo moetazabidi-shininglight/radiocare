@@ -18,6 +18,18 @@ public class PatientController {
         Patient p = PatientUI.saisirPatient();
         service.creerPatient(p);   
     }
+    public void retirer() throws JSONException {
+        String cin = PatientUI.retirerPatient();
+        service.retirerPatient(cin);
+        System.out.println("Patient retiré!");   
+    }
+
+    public void editer() throws JSONException {
+        String cin = PatientUI.retirerPatient();
+        Patient p = service.consulter(cin);
+        service.editerPatient(p);   
+        System.out.println("Patient édité!");
+    }
     public void proprietes(Patient p) {
         PatientUI.PatientProprietes(p);
     }
