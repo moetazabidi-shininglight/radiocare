@@ -16,8 +16,7 @@ public class MedecinRadiologueController {
 
     public static void init(){
         MedecinRadiologue m = MedecinRadiologueUI.saisirMedecinRadiologue();
-        MedecinRadiologueDAO dao = new MedecinRadiologueDAO("medecinradiologue.json");
-        MedecinRadiologueService service = new MedecinRadiologueService(dao);
+        services.
 
     }
     public void proprietes(MedecinRadiologue m) {

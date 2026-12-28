@@ -15,22 +15,22 @@ public class RendezVousServices {
         this.dao = dao;
     }
 
-    public void planifier(RendezVous nouveau) {
+    public void planifier(RendezVous rdv) {
     for (RendezVous r : dao.tous()) {
         if (r.getStatut().equals("Annulé")) 
             continue;
-        if (!nouveau.chevauche(r)) 
+        if (!rdv.chevauche(r)) 
             continue;
-        if (r.getId_salle().equals(nouveau.getId_salle()))
+        if (r.getId_salle().equals(rdv.getId_salle()))
             throw new IllegalStateException("Salle deja occupee");
-        if (r.getId_medecin().equals(nouveau.getId_medecin()))
+        if (r.getId_medecin().equals(rdv.getId_medecin()))
             throw new IllegalStateException("Medecin deja occupe");
-        if (r.getId_manip().equals(nouveau.getId_manip()))
+        if (r.getId_manip().equals(rdv.getId_manip()))
             throw new IllegalStateException("Manipulateur deja occupe");
-        if (r.getId_patient().equals(nouveau.getId_patient()))
+        if (r.getId_patient().equals(rdv.getId_patient()))
             throw new IllegalStateException("Patient deja en rendez-vous");
     }
-    dao.ajouterRendezVous(nouveau);
+    dao.ajouterRendezVous(rdv);
 }
 
     public RendezVous consulter(String Id_rdv) {
@@ -40,6 +40,9 @@ public class RendezVousServices {
     public void creerRendezVous(RendezVous p) throws JSONException {
         if (dao.trouverParId(p.getId_rdv()).isPresent()) {
             throw new IllegalStateException("Un RendezVous existe déjà avec ce Id.");
+        }
+        if (!dao.trouverParId(p.getId_patient()).isPresent()) {
+            throw new IllegalStateException("Aucun patient posesse ce ID.");
         }
         dao.ajouterRendezVous(p);
     }

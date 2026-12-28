@@ -79,5 +79,29 @@ public class RendezVousUI {
         
         return id;
     }
-    
+
+    public static String afficherRendezVous() {
+        System.out.println("============Afficher un rendez vous============");
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("ID:");
+        String id = sc.nextLine();
+        sc.close();
+        
+        return id;
+    }
+
+    public static void RendezVousProprietes(RendezVous p) {
+        System.out.println("==========Proprietes du RendezVous==========");
+        System.out.println("> ID: "+p.getId_rdv());
+        System.out.println("> Date: "+p.getDate());
+        System.out.println("> Heure Debut: "+p.getHeureDebut());
+        System.out.println("> Duree en minutes: "+p.getDureeMin());
+        System.out.println("> ID patient: "+p.getId_patient());
+        System.out.println("> ID medecin: "+p.getId_medecin());
+        System.out.println("> ID salle: "+p.getId_salle());
+        System.out.println("> ID maipulateur: "+p.getId_manip());
+        System.out.println("> ID examen: "+p.getId_examen());
+        System.out.println("> Statut: "+p.getStatut());
+    }
 }

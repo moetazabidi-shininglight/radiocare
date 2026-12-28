@@ -33,14 +33,14 @@ public class FactureMedicaleDAO {
     public FactureMedicale rechercherFactureMedicale(String Num) {
         return trouverParId(Num).orElse(null);
     }
-    public void modifierFactureMedicale(FactureMedicale FactureMedicale) throws JSONException {
+    public void modifierFactureMedical(FactureMedicale FactureMedicale) throws JSONException {
         for (int i=0; i<FactureMedicales.size(); i++) {
             if (FactureMedicales.get(i).getNum().equals(FactureMedicale.getNum())) FactureMedicales.set(i, FactureMedicale); 
         }
         sauvegarder();
     }
 
-    public void supprimerFactureMedicale(String Num) throws JSONException {
+    public void supprimerFactureMedical(String Num) throws JSONException {
         FactureMedicales.removeIf(p -> p.getNum().equals(Num));
         sauvegarder();
     }

@@ -69,4 +69,20 @@ public class CompteRenduMedicalUI {
         return num;
     }
 
+    public static String afficherCompteRenduMedical() {
+        System.out.println("============Afficher un compte rendu medical============");
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("ID:");
+        String id = sc.nextLine();
+        sc.close();
+        
+        return id;
+    }
+
+    public static void CompteRenduMedicalProprietes(CompteRenduMedical p) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'CompteRenduMedicalProprietes'");
+    }
+
 }

@@ -1,1 +1,11 @@
-[]
+[{
+  "montantHT": 87,
+  "PartAssurance": 1,
+  "num": "4",
+  "id_rdv": "6",
+  "StatutPaiement": "1",
+  "montantTTC": 14,
+  "PartPatient": 1,
+  "tauxTVA": 10,
+  "id_patient": "4"
+}]

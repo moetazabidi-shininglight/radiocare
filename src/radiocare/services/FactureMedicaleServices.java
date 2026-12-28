@@ -43,16 +43,22 @@ public class FactureMedicaleServices {
     }
     public void creerFactureMedicale(FactureMedicale c) throws JSONException {
         if (FactureMedicaleDAO.trouverParId(c.getNum()).isPresent()) {
-            throw new IllegalStateException("Un Facture medicale existe déjà avec ce ID.");
+            throw new IllegalStateException("Une facture medicale existe déjà avec ce ID.");
+        }
+        if (!FactureMedicaleDAO.trouverParId(c.getId_patient()).isPresent()) {
+            throw new IllegalStateException("Aucun patient posesse ce ID.");
+        }
+        if (!FactureMedicaleDAO.trouverParId(c.getId_rdv()).isPresent()) {
+            throw new IllegalStateException("Aucun RDV posesse ce ID.");
         }
         dao.ajouterFactureMedicale(c);
     }
     public void retirerFactureMedicale(String id) throws JSONException {
         consulter(id);
-        dao.supprimerFactureMedicale(id);
+        dao.supprimerFactureMedical(id);
     }
     public void editerFactureMedicale(FactureMedicale c) throws JSONException {
         consulter(c.getNum());
-        dao.modifierFactureMedicale(c);
+        dao.modifierFactureMedical(c);
     }
 }

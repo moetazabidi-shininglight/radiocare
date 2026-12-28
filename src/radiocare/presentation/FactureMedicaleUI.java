@@ -6,7 +6,7 @@ import radiocare.entities.FactureMedicale;
 
 public class FactureMedicaleUI {
 
-    public static FactureMedicale saisirFactureMedicale() {
+    public static FactureMedicale saisirFactureMedical() {
         System.out.println("========Saisie du nouveau facture medicale========");
         Scanner sc = new Scanner(System.in);
 
@@ -75,6 +75,17 @@ public class FactureMedicaleUI {
 
     public static String editerFactureMedicale() {
         System.out.println("============Editer un facture medicale============");
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Numero:");
+        String num = sc.nextLine();
+        sc.close();
+        
+        return num;
+    }
+
+    public static String afficherFactureMedical() {
+        System.out.println("============Afficher un facture medicale============");
         Scanner sc = new Scanner(System.in);
 
         System.out.println("Numero:");

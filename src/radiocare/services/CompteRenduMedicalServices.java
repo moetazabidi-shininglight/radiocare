@@ -29,7 +29,10 @@ public class CompteRenduMedicalServices {
     }
     public void creerCompteRenduMedical(CompteRenduMedical c) throws JSONException {
         if (dao.trouverParId(c.getId_crm()).isPresent()) {
-            throw new IllegalStateException("Un Examen medical existe déjà avec ce ID.");
+            throw new IllegalStateException("Un Compte Rendu medical existe déjà avec ce ID.");
+        }
+        if (!dao.trouverParId(c.getId_rdv()).isPresent()) {
+            throw new IllegalStateException("Aucun RDV posesse ce ID.");
         }
         dao.ajouterCompteRenduMedical(c);
     }

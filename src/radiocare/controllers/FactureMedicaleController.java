@@ -2,14 +2,14 @@ package radiocare.controllers;
 
 import org.json.JSONException;
 
+import radiocare.entities.ExamenMedical;
 import radiocare.entities.FactureMedicale;
 import radiocare.presentation.FactureMedicaleUI;
-import radiocare.repositories.FactureMedicaleDAO;
 import radiocare.services.FactureMedicaleServices;
 
 public class FactureMedicaleController {
     public FactureMedicaleUI ui;
-    public FactureMedicaleServices services;
+    public static FactureMedicaleServices services;
 
     public FactureMedicaleController(FactureMedicaleUI ui, FactureMedicaleServices services) {
         this.ui = ui;
@@ -17,23 +17,18 @@ public class FactureMedicaleController {
     }
 
     public static void init() {
-        FactureMedicale m = FactureMedicaleUI.saisirFactureMedicale();
-        FactureMedicaleDAO dao = new FactureMedicaleDAO("facturemedicale.json");
-        FactureMedicaleServices services = new FactureMedicaleServices(dao);
+        FactureMedicale m = FactureMedicaleUI.saisirFactureMedical();
+        services.creerFactureMedicale(m);
     }
-    public void proprietes(FactureMedicale m) {
-        FactureMedicaleUI.FactureMedicaleProprietes(m);
+    public void proprietes() {
+        String id = FactureMedicaleUI.afficherFactureMedical();
+        FactureMedicale f = services.consulter(id);
+        FactureMedicaleUI.FactureMedicaleProprietes(f);
     }
     public void retirer() throws JSONException {
         String id = FactureMedicaleUI.retirerFactureMedicale();
         services.retirerFactureMedicale(id);
-        System.out.println("Facture Medicale retiré!");   
+        System.out.println("Facture Medicale retiré!");
     }
 
-    public void editer() throws JSONException {
-        String id = FactureMedicaleUI.retirerFactureMedicale();
-        FactureMedicale f = services.consulter(id);
-        services.editerFactureMedicale(f);   
-        System.out.println("Facture Medicale édité!");
-    }
 }
